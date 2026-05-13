@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Image</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f4f4f4;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            width:300px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input[type="file"]{
+            width:100%;
+            margin-bottom:20px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Upload Image</h2>
+
+        <form id="uploadForm">
+
+            <input 
+                type="text"
+                id="galleryId"
+                placeholder="Enter Gallery ID"
+                required
+            />
+
+            <br><br>
+
+            <input 
+                type="file" 
+                id="file"
+                accept="image/*"
+                required
+            />
+
+            <br><br>
+
+            <button type="submit">
+                Upload
+            </button>
+
+        </form>
+
+        <p id="response"></p>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("uploadForm");
+
+        form.addEventListener("submit", async (e) => {
+
+            e.preventDefault();
+
+            const fileInput = document.getElementById("file");
+            const galleryId = document.getElementById("galleryId").value;
+
+            const formData = new FormData();
+
+            formData.append("file", fileInput.files[0]);
+            formData.append("galleryId", galleryId);
+
+            try {
+
+                const res = await fetch("/saveimage", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ7XCJlbWFpbFwiOlwicm9oaXRAZ21haWwuY29tXCIsXCJnYWxsZXJ5XCI6W3tcImdhbGxlcnlJZFwiOlwiZTM4Y2JiOWItOTA2Yi00Y2UwLTg1YTktY2RmYWQ2Mzc4YTc0XCIsXCJuYW1lXCI6XCJSb2hpdHMgR2FsbGVyeSB0aHJlZVwiLFwidXNlcklkXCI6XCI1MmM2ZDhjMS02N2RiLTQ1NDktOGVkMy0wMWNlODY2NzYxNmNcIn0se1wiZ2FsbGVyeUlkXCI6XCJlYjdhNmFjNS03NDYyLTRmMGQtOWQwYS0yNDE4YWZjZGQ5YzdcIixcIm5hbWVcIjpcIlJvaGl0cyBHYWxsZXJ5IE9uZVwiLFwidXNlcklkXCI6XCI1MmM2ZDhjMS02N2RiLTQ1NDktOGVkMy0wMWNlODY2NzYxNmNcIn0se1wiZ2FsbGVyeUlkXCI6XCJmNWE3YTNkNi0zNzEzLTRmZmMtYTJiNC1mZjZjNDc5NGVhZjlcIixcIm5hbWVcIjpcIlJvaGl0cyBHYWxsZXJ5IHR3b1wiLFwidXNlcklkXCI6XCI1MmM2ZDhjMS02N2RiLTQ1NDktOGVkMy0wMWNlODY2NzYxNmNcIn1dLFwibmFtZVwiOlwiUm9oaXRcIixcInBhc3N3b3JkXCI6bnVsbCxcInVzZXJJZFwiOlwiNTJjNmQ4YzEtNjdkYi00NTQ5LThlZDMtMDFjZTg2Njc2MTZjXCJ9IiwiZXhwIjoxNzc5MjY0ODkwfQ.Ydu_5ve0URSNGo0lTg99bdNeJax7_D7fMtHkPpaxDgDYfJHCLUeyOkDfXhuLUIB2JGc3Y-FSB5p_tJ1mKnHYuw",
+                    },
+                    body: formData
+                });
+
+                const data = await res.text();
+
+                document.getElementById("response").innerText = data;
+
+            } catch (err) {
+
+                document.getElementById("response").innerText = "Upload failed";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
